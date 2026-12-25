@@ -218,9 +218,9 @@ input[type=range]{width:100%;accent-color:var(--b);height:44px;cursor:pointer}
 .rave-hud[hidden]{display:none}
 .drop-mini{width:76px;height:76px;font-size:16px}
 .exit-rave{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(10,7,26,.78);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:12px 16px;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-body.rave .top,body.rave .foot,body.rave .cue,body.rave .islands,body.rave .signal,body.rave .deck,
+body.rave .top,body.rave .foot,body.rave .cue,body.rave .islands,body.rave .signal,body.rave .deck,body.rave .kandi,
 body.rave .hero .eyebrow,body.rave .hero .title,body.rave .hero .tagline,body.rave .hero .sub,body.rave .hero .hero-cta,body.rave .hero .eq{opacity:0;pointer-events:none;transition:opacity .6s ease}
-body.rave .dancer{position:fixed;left:50%;top:46%;margin:0;transform:translate(-50%,-50%);width:min(92vw,calc(80vh * 9 / 16));z-index:4;pointer-events:none;transition:width .6s ease}
+body.rave .dancer{position:fixed;left:50%;top:46%;margin:0;transform:translate(-50%,-50%);width:min(74vw,calc(72vh * 9 / 16));z-index:4;pointer-events:none;transition:width .6s ease}
 body.rave .hero{pointer-events:none}
 @media (min-width:720px){
   .cards{grid-template-columns:1fr 1fr}
@@ -243,3 +243,78 @@ body.rave .hero{pointer-events:none}
 .deck{padding-bottom:120px}
 body, .btn, .seg button, .drop-btn{-webkit-user-select:none;user-select:none}
 .panel p, .card p, .tagline, .sub{-webkit-user-select:text;user-select:text}
+
+/* ===== v3 ===== */
+.dancer .halo{position:absolute;left:50%;top:50%;width:150%;height:128%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+
+/* Kandi forge */
+.kandi{position:relative;z-index:3;padding:40px 16px;display:flex;justify-content:center}
+.kandi-panel{width:min(980px,100%);display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+.kandi-stage{position:relative;width:min(100%,420px);margin:0 auto;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(40,24,80,.55),rgba(4,3,12,.9) 72%);border:1px solid rgba(255,255,255,.08)}
+.kandi-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.k-input{width:100%;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:12px;padding:12px 14px;box-shadow:0 0 18px color-mix(in srgb,var(--a) 18%,transparent) inset}
+.k-input:focus{outline:none;border-color:var(--a);box-shadow:0 0 22px color-mix(in srgb,var(--a) 40%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 13px;min-height:40px;cursor:pointer}
+.chips button:hover,.chips button[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--b) 60%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--b) 30%,transparent)}
+.seg-beads{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.seg-beads button{font-size:11px;letter-spacing:.04em}
+.sw-cyber{background:linear-gradient(135deg,#00f0ff,#ff2bd6)}
+.sw-uv{background:linear-gradient(135deg,#c6ff3d,#8b5cff)}
+.sw-candy{background:conic-gradient(#ff4fa3,#ffd23d,#3dffb0,#4dc9ff,#b06bff,#ff4fa3)}
+.sw-midnight{background:linear-gradient(135deg,#1b2a6b,#6a4cff)}
+.kandi-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.kandi-actions .btn{flex:1 1 140px}
+.k-save{width:auto;opacity:1!important;pointer-events:auto!important;margin:0!important;border:0!important;padding:14px 22px!important}
+.k-status{min-height:1.2em;margin:10px 0 0!important;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+
+/* Dance floor art above the deck */
+.deck{flex-direction:column;align-items:center;gap:0}
+.floor-art{position:relative;margin:0 0 -40px;width:min(1100px,100%);isolation:isolate}
+.floor-art img{display:block;width:100%;height:auto;
+  -webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 52%,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 70% at 50% 52%,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%)}
+.deck .panel{position:relative;z-index:1}
+
+/* FX pads */
+.fx-hint{letter-spacing:.14em;opacity:.6;text-transform:none}
+.fx-pads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fx-pad{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:74px;padding:12px 14px;border-radius:14px;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(0,0,0,.35));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .08s,box-shadow .15s,border-color .15s;touch-action:manipulation}
+.fx-pad b{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.1em}
+.fx-pad small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fx-pad::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:0 0 10px var(--a)}
+.fx-pad:hover{border-color:color-mix(in srgb,var(--a) 55%,transparent)}
+.fx-pad.hit,.fx-pad:active{transform:translateY(2px) scale(.985);border-color:var(--b);box-shadow:0 0 26px color-mix(in srgb,var(--b) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--a) 25%,transparent)}
+
+/* Crate / tracklist */
+.p-crate{width:38px;height:38px;background:rgba(255,255,255,.07);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+.p-crate svg{width:20px;height:20px;fill:currentColor}
+.p-crate[aria-expanded="true"]{color:#06040f;background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent}
+.crate{position:fixed;z-index:22;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 24px));max-height:calc(100svh - 110px - env(safe-area-inset-bottom));overflow:auto;padding:14px 12px 12px;border-radius:20px;background:rgba(10,7,26,.9);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 16px 50px rgba(0,0,0,.6),0 0 26px color-mix(in srgb,var(--b) 22%,transparent);animation:crateIn .22s ease-out}
+.crate[hidden]{display:none}
+@keyframes crateIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.crate-head{margin:2px 8px 10px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;color:var(--a)}
+.crate-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.crate-list button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-family:var(--body);font-size:14px}
+.crate-list button:hover{background:rgba(255,255,255,.07)}
+.crate-list button[aria-current="true"]{border-color:color-mix(in srgb,var(--b) 60%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,transparent),color-mix(in srgb,var(--b) 16%,transparent))}
+.crate-list .c-n{font-family:var(--mono);font-size:11px;color:var(--a);width:22px;flex:0 0 auto}
+.crate-list .c-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.crate-list .c-s{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+.crate-list button[aria-current="true"] .c-s{color:var(--b)}
+body.rave .crate{display:none}
+
+@media (min-width:860px){
+  .kandi{padding:60px 24px}
+  .kandi-panel{grid-template-columns:.95fr 1.05fr;gap:34px;padding:40px}
+  .kandi-stage{width:100%}
+  .fx-pads{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:420px){
+  .p-crate{width:34px;height:34px}
+  .p-meter{display:none}
+}
+@media (prefers-reduced-motion:reduce){.crate{animation:none}}
+
+
+@media (min-width:760px){body.rave .dancer{width:min(92vw,calc(80vh * 9 / 16))}}

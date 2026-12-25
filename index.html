@@ -54,6 +54,7 @@
     </div>
     <div class="eq" id="eq" aria-hidden="true"></div>
     <figure class="dancer" id="dancer">
+      <canvas class="halo" id="halo" aria-hidden="true"></canvas>
       <video id="dancerVideo" autoplay loop muted playsinline preload="metadata" poster="media/rave-poster.jpg" aria-label="Silhouette of a raver covered in glowing kandi, shuffling under laser lights" disablepictureinpicture>
         <source src="media/rave-shuffle.mp4" type="video/mp4">
       </video>
@@ -76,6 +77,48 @@
     </ul>
   </section>
 
+
+  <section class="kandi" id="kandi" aria-labelledby="kandiTitle">
+    <div class="panel kandi-panel">
+      <div class="kandi-stage">
+        <canvas id="kandiCanvas" width="720" height="720" role="img" aria-label="Preview of your glowing kandi bracelet"></canvas>
+      </div>
+      <div class="kandi-controls">
+        <p class="kicker">// KANDI FORGE</p>
+        <h2 id="kandiTitle">String your own kandi</h2>
+        <p class="deck-note">Spell a word, pick your beads, and take the bracelet with you.</p>
+
+        <div class="control">
+          <label class="c-label" for="kandiWord">Your word <output id="kandiCount" for="kandiWord">4/10</output></label>
+          <input class="k-input" type="text" id="kandiWord" maxlength="10" value="PLUR" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+          <div class="chips" id="kandiPresets" role="group" aria-label="Word presets">
+            <button type="button" data-word="PLUR">PLUR</button>
+            <button type="button" data-word="2169">2169</button>
+            <button type="button" data-word="RAVER">RAVER</button>
+            <button type="button" data-word="NEON">NEON</button>
+            <button type="button" data-word="CIVILX">CIVILX</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <span class="c-label" id="beadLabel">Beads</span>
+          <div class="seg seg-beads" role="group" aria-labelledby="beadLabel">
+            <button type="button" data-beads="cyber" aria-pressed="true"><i class="sw sw-cyber"></i>Cyber Neon</button>
+            <button type="button" data-beads="uv" aria-pressed="false"><i class="sw sw-uv"></i>UV Acid</button>
+            <button type="button" data-beads="candy" aria-pressed="false"><i class="sw sw-candy"></i>Candy Rainbow</button>
+            <button type="button" data-beads="midnight" aria-pressed="false"><i class="sw sw-midnight"></i>Midnight</button>
+          </div>
+        </div>
+
+        <div class="kandi-actions">
+          <button class="btn btn-ghost" id="kandiRandom" type="button">Randomize</button>
+          <button class="btn btn-primary k-save" id="kandiSave" type="button">Save PNG</button>
+        </div>
+        <p class="k-status" id="kandiStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="signal" id="signal" aria-labelledby="signalTitle">
     <div class="panel">
       <p class="kicker">// TRANSMISSION</p>
@@ -93,6 +136,9 @@
   </section>
 
   <section class="deck" id="deck" aria-labelledby="deckTitle">
+    <figure class="floor-art">
+      <img src="media/dance-floor.jpg" srcset="media/dance-floor-800.jpg 800w, media/dance-floor.jpg 1600w" sizes="(max-width: 900px) 100vw, 1100px" width="1600" height="900" loading="lazy" decoding="async" alt="Concept art: a glowing neon grid dance floor leading to a laser stage, under a deep starry sky">
+    </figure>
     <div class="panel">
       <p class="kicker">// STAGE LIGHT CONTROLLER</p>
       <h2 id="deckTitle">Take the lights</h2>
@@ -123,6 +169,17 @@
         <input type="range" id="intensity" min="0" max="100" value="70">
       </div>
 
+
+      <div class="control fx">
+        <span class="c-label" id="fxLabel">Live FX <span class="fx-hint">synthesized live</span></span>
+        <div class="fx-pads" role="group" aria-labelledby="fxLabel">
+          <button type="button" class="fx-pad" data-fx="sub"><b>SUB DROP</b><small>808 dive</small></button>
+          <button type="button" class="fx-pad" data-fx="zap"><b>LASER ZAP</b><small>pitch sweep</small></button>
+          <button type="button" class="fx-pad" data-fx="riser"><b>RISER</b><small>tension build</small></button>
+          <button type="button" class="fx-pad" data-fx="stab"><b>RAVE STAB</b><small>minor-9 chord</small></button>
+        </div>
+      </div>
+
       <div class="deck-actions">
         <button class="drop-btn" id="dropBtn" type="button"><span>DROP</span></button>
         <button class="btn btn-rave" id="deckRaveBtn" type="button">Enter Rave Mode</button>
@@ -141,6 +198,10 @@
   <button class="exit-rave" id="exitRave" type="button">Exit Rave Mode</button>
 </div>
 
+<div class="crate" id="crate" hidden role="dialog" aria-label="CiViLX tracklist">
+  <p class="crate-head">// CiViLX RAVE CRATE</p>
+  <ol class="crate-list" id="crateList"></ol>
+</div>
 <div class="player" id="player" data-state="loading">
   <button class="p-btn p-skip" id="prevBtn" type="button" aria-label="Previous track">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L18 5v14z"/></svg>
@@ -156,6 +217,9 @@
     <span class="p-kicker" id="pStatus">Background track</span>
     <span class="p-title" id="pTitle">CiViLX — Get Down On The Floor Now</span>
   </div>
+  <button class="p-btn p-crate" id="crateBtn" type="button" aria-label="Show tracklist" aria-expanded="false" aria-controls="crate">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12v2H4zm0 5h12v2H4zm0 5h8v2H4zm14-9.5 4 2.5-4 2.5z" transform="rotate(0)"/><path d="M18 14v4m-2-2h4" stroke="currentColor" stroke-width="0"/></svg>
+  </button>
   <div class="p-meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <button class="p-btn p-mute" id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false">
     <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
