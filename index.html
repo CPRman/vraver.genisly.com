@@ -35,7 +35,10 @@
     <span class="brand-mark" aria-hidden="true"></span>
     <span>VIRTUAL&nbsp;RAVER</span>
   </a>
-  <a class="top-link" href="https://genisly.com">Genisly <span aria-hidden="true">↗</span></a>
+  <div class="top-actions">
+    <button class="rave-toggle" id="raveToggle" type="button" aria-pressed="false">Rave Mode</button>
+    <a class="top-link" href="https://genisly.com">Genisly <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
 
 <main id="top">
@@ -46,7 +49,8 @@
     <p class="sub">An Unreal Engine 5 prototype of a virtual festival. More is still being built.</p>
     <div class="hero-cta">
       <button class="btn btn-primary" id="enterBtn" type="button">Enter with sound</button>
-      <a class="btn btn-ghost" href="#signal">See the signal</a>
+      <button class="btn btn-rave" id="heroRaveBtn" type="button">Rave Mode</button>
+      <a class="btn btn-ghost" href="#islands">See the islands</a>
     </div>
     <div class="eq" id="eq" aria-hidden="true"></div>
     <figure class="dancer" id="dancer">
@@ -54,6 +58,22 @@
         <source src="media/rave-shuffle.mp4" type="video/mp4">
       </video>
     </figure>
+  </section>
+
+  <section class="islands" id="islands" aria-labelledby="islandsTitle">
+    <div class="islands-head">
+      <p class="kicker">// THE ISLANDS <span class="sep">//</span> 2169</p>
+      <h2 id="islandsTitle">Out past the dark water, something is glowing.</h2>
+    </div>
+    <figure class="island-art">
+      <img src="media/festival-island.jpg" srcset="media/festival-island-800.jpg 800w, media/festival-island.jpg 1280w" sizes="(max-width: 900px) 100vw, 1100px" width="1280" height="720" loading="lazy" decoding="async" alt="Concept art: a neon festival island at night, with a laser stage, glowing palms and monoliths reflected in dark water under a starry sky">
+    </figure>
+    <ul class="cards">
+      <li class="card"><span class="card-n">01</span><h3>Neon Islands</h3><p>Festival islands under a night sky, ringed by dark water and lit from the stage outward.</p></li>
+      <li class="card"><span class="card-n">02</span><h3>The Floor</h3><p>Stage pylons, lights and a dance floor laid out for the late hours.</p></li>
+      <li class="card"><span class="card-n">03</span><h3>Avatars</h3><p>Ravers step onto the islands as avatars. Who shows up is still unwritten.</p></li>
+      <li class="card"><span class="card-n">04</span><h3>Unreal Engine 5 Prototype</h3><p>A prototype in progress, built in Unreal Engine 5. Beyond the floor, a crystal-lit cave approach.</p></li>
+    </ul>
   </section>
 
   <section class="signal" id="signal" aria-labelledby="signalTitle">
@@ -74,18 +94,19 @@
 
   <section class="deck" id="deck" aria-labelledby="deckTitle">
     <div class="panel">
-      <p class="kicker">// LIGHT RIG</p>
+      <p class="kicker">// STAGE LIGHT CONTROLLER</p>
       <h2 id="deckTitle">Take the lights</h2>
-      <p class="deck-note">The rig follows the beat once the music is playing. Drag across the sky to leave a light trail.</p>
+      <p class="deck-note">The rig follows the beat once the music is playing. Drag across the sky to swing glowstick trails. Hit DROP when it feels right.</p>
 
       <div class="control">
         <span class="c-label" id="modeLabel">Laser mode</span>
         <div class="seg" role="group" aria-labelledby="modeLabel">
           <button type="button" data-mode="sweep" aria-pressed="true">Sweep</button>
-          <button type="button" data-mode="fan" aria-pressed="false">Fan</button>
+          <button type="button" data-mode="vortex" aria-pressed="false">Vortex</button>
           <button type="button" data-mode="strobe" aria-pressed="false">Strobe</button>
-          <button type="button" data-mode="off" aria-pressed="false">Off</button>
+          <button type="button" data-mode="prism" aria-pressed="false">Prism</button>
         </div>
+        <button type="button" class="mode-off" id="lasersOff" aria-pressed="false">Lasers off</button>
       </div>
 
       <div class="control">
@@ -101,6 +122,11 @@
         <label class="c-label" for="intensity">Laser intensity <output id="intensityOut" for="intensity">70%</output></label>
         <input type="range" id="intensity" min="0" max="100" value="70">
       </div>
+
+      <div class="deck-actions">
+        <button class="drop-btn" id="dropBtn" type="button"><span>DROP</span></button>
+        <button class="btn btn-rave" id="deckRaveBtn" type="button">Enter Rave Mode</button>
+      </div>
     </div>
   </section>
 </main>
@@ -110,14 +136,25 @@
   <p class="foot-small">Unreal Engine 5 prototype <span class="sep">·</span> 2169</p>
 </footer>
 
+<div class="rave-hud" id="raveHud" hidden>
+  <button class="drop-btn drop-mini" id="raveDropBtn" type="button"><span>DROP</span></button>
+  <button class="exit-rave" id="exitRave" type="button">Exit Rave Mode</button>
+</div>
+
 <div class="player" id="player" data-state="loading">
+  <button class="p-btn p-skip" id="prevBtn" type="button" aria-label="Previous track">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L18 5v14z"/></svg>
+  </button>
   <button class="p-btn p-play" id="playBtn" type="button" aria-label="Play music" aria-pressed="false">
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
   </button>
+  <button class="p-btn p-skip" id="nextBtn" type="button" aria-label="Next track">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l8.5 7L6 19z"/></svg>
+  </button>
   <div class="p-meta">
     <span class="p-kicker" id="pStatus">Background track</span>
-    <span class="p-title">CiViLX — Get Down On The Floor Now</span>
+    <span class="p-title" id="pTitle">CiViLX — Get Down On The Floor Now</span>
   </div>
   <div class="p-meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <button class="p-btn p-mute" id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false">
@@ -127,7 +164,7 @@
 </div>
 <div class="cue" id="cue" hidden><span class="cue-dot" aria-hidden="true"></span> Tap anywhere to enter with sound</div>
 
-<audio id="track" src="audio/get-down-on-the-floor-now.mp3" preload="auto" loop playsinline></audio>
+<audio id="track" src="audio/get-down-on-the-floor-now.mp3" preload="auto" playsinline></audio>
 <noscript><p style="position:fixed;bottom:0;left:0;right:0;padding:12px;text-align:center;background:#000;color:#fff">Enable JavaScript for the starfield, light show and music controls.</p></noscript>
 <script src="app.js" defer></script>
 </body>
